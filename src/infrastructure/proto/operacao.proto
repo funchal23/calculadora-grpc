@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package operacao;
+
+service OperacaoMethod {
+  rpc Cadastrar (Request) returns (Response);
+}
+
+enum Operacao {
+  SOMA = 0;
+  DIVISAO = 1;
+  MULTIPLICACAO = 3;
+  SUBTRACAO = 4;
+}
+
+message Request {
+  int32 id = 1;
+  Operacao operacao = 2;
+  bool active = 3;
+}
+
+message Response {
+  int32 id = 1;
+  Operacao operacao = 2;
+  bool active = 3;
+}

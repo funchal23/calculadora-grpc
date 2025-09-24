@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package calculadora;
+
+service CalculadoraMethod {
+  rpc Somar (SomarRequest) returns (SomarResponse);
+}
+
+message SomarRequest {
+  repeated int32 values = 1;
+}
+
+message SomarResponse {
+  int32 total = 1;
+}
